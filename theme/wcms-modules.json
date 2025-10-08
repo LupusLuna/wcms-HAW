@@ -2,10 +2,10 @@
   "version": 1,
   "themes": {
           "name": "Style HAW-Hof",
-          "repo": "https://github.com/LupusLuna/wondercms-hawHof-style/tree/main",
-          "zip": "https://github.com/LupusLuna/wondercms-hawHof-style/archive/refs/tags/test.zip",
+          "repo": "https://github.com/LupusLuna/wcms-HAW/tree/main",
+          "zip": "https://github.com/LupusLuna/wcms-HAW/archive/refs/tags/test.zip",
           "summary": "Theme for exam appointment show",
           "version": "1.0.0",
-          "image": "https://github.com/LupusLuna/wondercms-hawHof-style/blob/main/preview.PNG"
+          "image": "https://github.com/LupusLuna/wcms-HAW/blob/main/preview.PNG"
   }
 }
