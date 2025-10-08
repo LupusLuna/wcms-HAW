@@ -1,77 +1,74 @@
-<?php global $Wcms ?>
 <!DOCTYPE html>
-<html lang="<?= $Wcms->get('config', 'siteLang') ?>">
- <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title><?= $Wcms->get('config', 'siteTitle') ?> - <?= $Wcms->page('title') ?></title>
+		<title><?=wCMS::get('config','siteTitle')?> - <?=wCMS::page('title')?></title>
+		<meta name="description" content="<?=wCMS::page('description')?>">
+		<meta name="keywords" content="<?=wCMS::page('keywords')?>">
 
-  <?= $Wcms->css() ?>
-  <link rel="stylesheet" href="<?= $Wcms->asset('css/style.css') ?>">
-</head>
+		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+		<link rel="stylesheet" href="<?=wCMS::asset('css/style.css')?>">
+		<?=wCMS::css()?>
 
-<body>
-<?= $Wcms->settings() ?>
-<?= $Wcms->alerts() ?>
-  <header class="site-header">
-    <div class="container">
-      <h1 class="site-title"><?php echo htmlspecialchars($Wcms->siteTitle()); ?></h1>
-	<nav>
-		<a href="<?= $Wcms->url() ?>">
-			<?= $Wcms->siteTitle() ?>
-		</a>
-		<?= $Wcms->menu() ?>
-	</nav>
-    </div>
-  </header>
+	</head>
+	
+	<body>
+		<?=wCMS::alerts()?>
+		<?=wCMS::settings()?>
 
-  <main class="site-main container">
-    <h2><?php echo htmlspecialchars($Wcms->page('title')); ?></h2>
-	<?= $Wcms->page('content') ?>
+		<nav class="navbar navbar-default">
+			<div class="container">
+				<div class="navbar-header">
+					<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#menu-collapse">
+						<span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+					</button>
 
-    <!-- Beispiel Tabelle Prüfungstermine -->
-    <section class="exam-schedule">
-      <h3>Prüfungstermine</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Datum</th>
-            <th>Uhrzeit</th>
-            <th>Raum</th>
-            <th>Thema</th>
-            <th>Professor</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>15.10.2025</td>
-            <td>09:00 – 11:00</td>
-            <td>Gebäude A, Raum 101</td>
-            <td>Programmierung 1</td>
-            <td>Prof. Dr. Müller</td>
-          </tr>
-          <tr>
-            <td>20.10.2025</td>
-            <td>13:00 – 15:00</td>
-            <td>Gebäude B, Raum 202</td>
-            <td>Datenbanken</td>
-            <td>Prof. Dr. Schmidt</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+					<a class="navbar-brand" href="<?=wCMS::url()?>">
+						<?=wCMS::get('config','siteTitle')?>
 
-  </main>
-<aside>
-    <?= $Wcms->block('subside') ?>
-</aside>
-  <footer class="site-footer">
-    <?= $Wcms->footer() ?>
-  </footer>
+					</a>
+				</div>
 
-  <?php echo $Wcms->js(); ?>
-  <script src="<?php echo $Wcms->asset('scripts/scripts.js'); ?>"></script>
-</body>
+				<div class="collapse navbar-collapse" id="menu-collapse">
+					<ul class="nav navbar-nav navbar-right">
+						<?=wCMS::menu()?>
+
+					</ul>
+				</div>
+			</div>
+		</nav>
+
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-12 text-center padding40">
+					<?=wCMS::page('content')?>
+
+				</div>
+			</div>
+		</div>
+
+		<div class="container-fluid blueBackground whiteFont">
+			<div class="row">
+				<div class="col-lg-12 text-center padding40">
+					<?=wCMS::block('subside')?>
+
+				</div>
+			</div>
+		</div>
+
+		<footer class="container-fluid">
+			<div class="text-right padding20">
+				<?=wCMS::footer()?>
+
+			</div>
+		</footer>
+
+		<script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha384-nvAa0+6Qg9clwYCGGPpDQLVpLNn0fRaROjHqs13t4Ggj3Ez50XnGQqc/r8MhnRDZ" crossorigin="anonymous"></script>
+		<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+		<?=wCMS::js()?>
+
+	</body>
 </html>
